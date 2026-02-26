@@ -1,0 +1,118 @@
+// Javascript =======================================================================================
+
+function showSnackbar(message, type = '', duration = 3000, progressBarColor = 'white', onClose = null) {
+				var snackbar = document.createElement('div');
+				snackbar.className = 'snackbar ' + type; // success / error / warning / info
+				snackbar.innerText = message;
+
+				var progressBar = document.createElement('div');
+				progressBar.className = 'snackbar-progress-bar';
+				progressBar.style.backgroundColor = progressBarColor;
+				snackbar.appendChild(progressBar);
+
+				var container = document.getElementById('snackbar-container');
+				container.appendChild(snackbar);
+
+				setTimeout(() => {
+					snackbar.classList.add('show');
+				}, 100);
+
+				setTimeout(() => {
+					progressBar.style.width = '0%';
+				}, 100);
+
+				setTimeout(() => {
+					snackbar.classList.remove('show');
+					container.removeChild(snackbar);
+
+					// callback
+					if (typeof onClose === 'function') {
+						onClose();
+					}
+				}, duration + 500);
+			}
+
+
+//   alert('Hello World') Message
+
+snackbar('Hello World',success) // Success message
+
+snackbar('Hello World',error) // Error message
+
+// HTML =======================================================================================
+
+<div id="snackbar-container"></div>
+
+// Css =======================================================================================
+
+/* Basic styling for the snackbar */
+.snackbar {
+  visibility: hidden;
+  min-width: 250px;
+  max-height: 60px;
+  min-height: 60px;
+  background-color: var(--danger-2);
+  color: var(--white);
+  text-align: center;
+  border-radius: 2px;
+  padding: 16px;
+  font-size: 14px !important;
+  font-weight: 600;
+  position: fixed;
+  z-index: 111;
+  border-radius: 10px;
+  left: 50%;
+  top: 19%;
+  overflow: hidden;
+  -webkit-transform: translate(-50%, -50%);
+  -ms-transform: translate(-50%, -50%);
+  transform: translate(-50%, -50%);
+  -webkit-box-shadow: 0px 4px 8px rgba(0, 0, 0, 0.15);
+  box-shadow: 0px 4px 8px rgba(0, 0, 0, 0.15);
+}
+
+
+.error-class {
+  border: 2px solid red;
+  background-color: #f8d7da;
+}
+
+.snackbar-progress-bar {
+  position: absolute;
+  bottom: 0px;
+  left: 0;
+  height: 4px;
+  background-color: var(--white);
+  width: 100%;
+  border-radius: 0 0 2px 2px;
+  -webkit-transition: width 3.5s ease-in;
+  -o-transition: width 3.5s ease-in;
+  transition: width 3.5s ease-in;
+  border-radius: 20px;
+}
+
+.snackbar.show {
+  visibility: visible;
+  -webkit-animation: fadein 0.5s, fadeout 0.5s 3s;
+  animation: fadein 0.5s, fadeout 0.5s 3s;
+}
+
+.snackbar.success {
+    background-color: #28a745; /* green */
+    color: #fff;
+}
+
+.snackbar.error {
+    background-color: #dc3545; /* red */
+    color: #fff;
+}
+
+.snackbar.warning {
+    background-color: #ffc107; /* yellow */
+    color: #000;
+}
+
+.snackbar.info {
+    background-color: #17a2b8; /* blue */
+    color: #fff;
+}
